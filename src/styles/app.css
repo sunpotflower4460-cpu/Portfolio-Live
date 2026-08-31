@@ -169,6 +169,10 @@ main section h2 {
   font-size: var(--t-4);
 }
 
+main section ul + h2 {
+  margin-top: var(--s-7);
+}
+
 main section ul {
   display: flex;
   flex-direction: column;

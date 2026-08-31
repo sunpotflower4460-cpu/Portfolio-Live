@@ -9,6 +9,7 @@ import { MusicSection } from './components/MusicSection';
 import { AppSection } from './components/AppSection';
 import { LiveSection } from './components/LiveSection';
 import { AboutSection } from './components/AboutSection';
+import { StructuredData } from './components/StructuredData';
 
 const musicWorks = works.filter((w) => w.medium === 'music');
 const appWorks = works.filter((w) => w.medium === 'app');
@@ -24,6 +25,7 @@ const navItems = [
 export function App() {
   return (
     <PlayerProvider>
+      <StructuredData about={about} works={works} />
       <div className="layout">
         <Rail about={about} items={navItems} works={works} />
         <div className="content">

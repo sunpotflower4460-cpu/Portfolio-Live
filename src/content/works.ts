@@ -77,4 +77,14 @@ export const works: Work[] = [
     date: '2026-12-01',
     venue: '会場未定',
   },
+  {
+    id: 'mock-live-2',
+    medium: 'live',
+    title: 'サンプルライブ（過去）',
+    year: 2026,
+    summary: 'モック用の概要文。実データ確定後にここを差し替える。',
+    date: '2026-05-10',
+    venue: '会場未定',
+    // 過去日→「これまでの出演」への自動振り分け（P3）の検証用
+  },
 ];
