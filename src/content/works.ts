@@ -28,10 +28,35 @@ export type Work = {
   ticketUrl?: string;
 };
 
-// 要確認: 実際の作品データが未提供のため、ダミーの作品・タイトル・概要文は
-// 生成していない（設計指示書 ⑧-5 / キックオフ「必ず守ること」）。
-// 以下を教えてもらい次第、このファイルに追記する。
-//   - 音楽作品: id, title, year, summary（+ audioSrc または embedUrl）
-//   - アプリ作品: id, title, year, summary, platform, storeUrl / status
-//   - ライブ: id, title, year, summary, date, venue
-export const works: Work[] = [];
+// MOCK DATA — 要差し替え
+// 実際の作品情報が未提供のため、レイアウト検証用の仮データを入れている
+// （ユーザー承認済み。実データ確定後にこのブロックごと置き換える）。
+// id に "mock-" の接頭辞を付けているので、差し替え漏れは grep で検出できる。
+export const works: Work[] = [
+  {
+    id: 'mock-music-1',
+    medium: 'music',
+    title: 'サンプル楽曲',
+    year: 2026,
+    summary: 'モック用の概要文。実データ確定後にここを差し替える。',
+    // audioSrc / embedUrl は未確定のため未設定 → 既定挙動どおり再生ボタンなしで表示される
+  },
+  {
+    id: 'mock-app-1',
+    medium: 'app',
+    title: 'サンプルアプリ',
+    year: 2026,
+    summary: 'モック用の概要文。実データ確定後にここを差し替える。',
+    platform: ['iOS'],
+    status: 'building',
+  },
+  {
+    id: 'mock-live-1',
+    medium: 'live',
+    title: 'サンプルライブ',
+    year: 2026,
+    summary: 'モック用の概要文。実データ確定後にここを差し替える。',
+    date: '2026-12-01',
+    venue: '会場未定',
+  },
+];

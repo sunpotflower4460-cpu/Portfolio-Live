@@ -9,8 +9,11 @@ export type About = {
   contacts?: Contact[];
 };
 
-// 要確認: プロフィール文（200字程度）と連絡先（メール/SNSリンク）が未提供。
-// ダミー文面は生成していない。教えてもらい次第 bio / contacts を追記する。
+// MOCK DATA — 要差し替え
+// プロフィール文・連絡先は未確定のため、レイアウト検証用の仮データ
+// （ユーザー承認済み。実データ確定後に bio / contacts を差し替える）。
 export const about: About = {
   name: 'うえき',
+  bio: 'モック用のプロフィール文。実データ確定後にここを差し替える。',
+  contacts: [{ label: 'モック連絡先（要差し替え）', href: 'mailto:mock@example.com' }],
 };
