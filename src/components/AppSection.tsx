@@ -38,7 +38,7 @@ export function AppSection({ works }: { works: Work[] }) {
               <ul className="screenshot-list">
                 {work.screenshots.map((shot) => (
                   <li key={shot.src}>
-                    <img src={shot.src} alt={shot.alt} loading="lazy" />
+                    <img src={shot.src} alt={shot.alt} loading="lazy" width={shot.width} height={shot.height} />
                   </li>
                 ))}
               </ul>

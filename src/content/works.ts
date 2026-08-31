@@ -20,7 +20,7 @@ export type Work = {
   platform?: ('iOS' | 'Android' | 'Web' | 'macOS' | 'Windows')[];
   storeUrl?: string;
   status?: 'released' | 'inReview' | 'building';
-  screenshots?: { src: string; alt: string }[]; // alt は必須
+  screenshots?: { src: string; alt: string; width?: number; height?: number }[]; // alt は必須。width/heightは分かればレイアウトシフト防止のため指定
 
   // medium: 'live'
   date?: string; // ISO 8601
@@ -56,7 +56,9 @@ export const works: Work[] = [
     status: 'released',
     storeUrl: 'https://apps.apple.com/mock',
     // P2（スクショ表示）の動作検証用の仮画像。実データ確定後に screenshots ごと差し替える。
-    screenshots: [{ src: '/shots/mock-app-1.png', alt: 'サンプルアプリのスクリーンショット（モック・要差し替え）' }],
+    screenshots: [
+      { src: '/shots/mock-app-1.png', alt: 'サンプルアプリのスクリーンショット（モック・要差し替え）', width: 320, height: 692 },
+    ],
   },
   {
     id: 'mock-app-2',
