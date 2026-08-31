@@ -1,7 +1,10 @@
 import { works } from './content/works';
 import { about } from './content/about';
+import { PlayerProvider } from './audio/PlayerContext';
 import { Hero } from './components/Hero';
 import { Nav } from './components/Nav';
+import { Rail } from './components/Rail';
+import { Dock } from './components/Dock';
 import { MusicSection } from './components/MusicSection';
 import { AppSection } from './components/AppSection';
 import { LiveSection } from './components/LiveSection';
@@ -20,15 +23,21 @@ const navItems = [
 
 export function App() {
   return (
-    <div className="page">
-      <Hero works={works} about={about} />
-      <Nav items={navItems} />
-      <main>
-        <MusicSection works={musicWorks} />
-        <AppSection works={appWorks} />
-        <LiveSection works={liveWorks} />
-        <AboutSection about={about} />
-      </main>
-    </div>
+    <PlayerProvider>
+      <div className="layout">
+        <Rail about={about} items={navItems} works={works} />
+        <div className="content">
+          <Hero works={works} about={about} />
+          <Nav items={navItems} />
+          <main>
+            <MusicSection works={musicWorks} />
+            <AppSection works={appWorks} />
+            <LiveSection works={liveWorks} />
+            <AboutSection about={about} />
+          </main>
+        </div>
+      </div>
+      <Dock works={works} />
+    </PlayerProvider>
   );
 }

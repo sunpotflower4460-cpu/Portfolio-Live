@@ -39,7 +39,12 @@ export const works: Work[] = [
     title: 'サンプル楽曲',
     year: 2026,
     summary: 'モック用の概要文。実データ確定後にここを差し替える。',
-    // audioSrc / embedUrl は未確定のため未設定 → 既定挙動どおり再生ボタンなしで表示される
+    featured: true,
+    // P1（常駐プレイヤー/ヒーロー波形）の動作検証用に、432Hzのサイン波のみのmp3を仮で割り当てている。
+    // 実際の楽曲データに差し替える際は audioSrc ごと置き換える。
+    audioSrc: '/audio/mock-track.mp3',
+    durationSec: 5,
+    tuning: '432Hz',
   },
   {
     id: 'mock-app-1',

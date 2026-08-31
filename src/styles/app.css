@@ -1,5 +1,78 @@
-.page {
-  width: 100%;
+/*
+ * 768px はレイアウト分岐用のブレークポイントであり、
+ * ⑥のデザイントークン（色・文字サイズ・余白）とは別種の構造値のため
+ * tokens.css には置かず、ここに直接記述する。
+ */
+
+.layout {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .layout {
+    display: grid;
+    grid-template-columns: var(--w-rail) 1fr;
+    align-items: start;
+  }
+}
+
+.rail {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .rail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-6);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: var(--s-6);
+    background: var(--c-raised);
+  }
+}
+
+.rail-name {
+  font-family: var(--f-display);
+  font-size: var(--t-4);
+}
+
+.rail nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.rail nav a {
+  color: var(--c-haze);
+  font-size: var(--t-1);
+}
+
+.dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--c-raised);
+  padding: var(--s-4) var(--s-6);
+}
+
+@media (min-width: 768px) {
+  .dock {
+    display: none;
+  }
+}
+
+.now-playing {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.now-playing-title {
+  font-size: var(--t-1);
+  color: var(--c-paper);
 }
 
 .hero {
@@ -23,6 +96,39 @@
   margin-top: var(--s-5);
 }
 
+.hero-play {
+  display: block;
+  width: 100%;
+  max-width: var(--measure);
+  margin-top: var(--s-6);
+  text-align: left;
+}
+
+.hero-play span {
+  display: inline-block;
+  color: var(--c-haze);
+  font-size: var(--t-2);
+  margin-top: var(--s-3);
+  transition: color var(--dur-fast);
+}
+
+.hero-play.is-playing span {
+  color: var(--c-brass);
+}
+
+.wave-wrap {
+  animation: wave-reveal var(--dur-draw) ease-out both;
+}
+
+@keyframes wave-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
 .nav {
   background: var(--c-raised);
   padding: var(--s-4) var(--s-6);
@@ -39,8 +145,20 @@
   font-size: var(--t-1);
 }
 
+@media (min-width: 768px) {
+  .content > .nav {
+    display: none;
+  }
+}
+
 main {
   padding: var(--s-6);
+}
+
+@media (max-width: 767.98px) {
+  main {
+    padding-bottom: calc(var(--s-7) * 2);
+  }
 }
 
 main section {
@@ -77,4 +195,18 @@ main section p {
   color: var(--c-haze);
   font-size: var(--t-2);
   font-weight: 700;
+}
+
+.play-toggle {
+  padding: var(--s-2) var(--s-4);
+  margin-top: var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--c-ground);
+  color: var(--c-paper);
+  font-size: var(--t-1);
+  transition: color var(--dur-fast);
+}
+
+.is-playing {
+  color: var(--c-brass);
 }

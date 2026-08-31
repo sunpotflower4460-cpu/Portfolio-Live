@@ -1,4 +1,5 @@
 import type { Work } from '../content/works';
+import { PlayToggle } from './PlayToggle';
 
 export function MusicSection({ works }: { works: Work[] }) {
   if (works.length === 0) return null;
@@ -12,6 +13,13 @@ export function MusicSection({ works }: { works: Work[] }) {
             <span className="ordinal">{String(index + 1).padStart(2, '0')}</span>
             <h3>{work.title}</h3>
             <p>{work.summary}</p>
+            {work.audioSrc ? (
+              <PlayToggle work={work} />
+            ) : work.embedUrl ? (
+              <a href={work.embedUrl} target="_blank" rel="noreferrer">
+                外部サイトで見る
+              </a>
+            ) : null}
           </li>
         ))}
       </ul>
