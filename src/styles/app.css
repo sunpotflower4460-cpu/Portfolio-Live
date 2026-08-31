@@ -1,0 +1,80 @@
+.page {
+  width: 100%;
+}
+
+.hero {
+  background: var(--c-raised);
+  padding: var(--s-7) var(--s-6);
+}
+
+.hero h1 {
+  font-size: var(--t-6);
+}
+
+.hero-tagline {
+  color: var(--c-haze);
+  font-size: var(--t-2);
+  margin-top: var(--s-4);
+}
+
+.hero-featured {
+  color: var(--c-brass);
+  font-size: var(--t-3);
+  margin-top: var(--s-5);
+}
+
+.nav {
+  background: var(--c-raised);
+  padding: var(--s-4) var(--s-6);
+}
+
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-5);
+}
+
+.nav a {
+  color: var(--c-haze);
+  font-size: var(--t-1);
+}
+
+main {
+  padding: var(--s-6);
+}
+
+main section {
+  padding-block: var(--s-7);
+}
+
+main section h2 {
+  font-size: var(--t-4);
+}
+
+main section ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-7);
+  margin-top: var(--s-6);
+}
+
+main section h3 {
+  font-size: var(--t-5);
+  margin-top: var(--s-3);
+}
+
+.meta {
+  color: var(--c-haze);
+  font-size: var(--t-1);
+  margin-top: var(--s-2);
+}
+
+main section p {
+  margin-top: var(--s-3);
+}
+
+.ordinal {
+  color: var(--c-haze);
+  font-size: var(--t-2);
+  font-weight: 700;
+}
