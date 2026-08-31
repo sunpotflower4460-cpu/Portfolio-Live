@@ -53,7 +53,20 @@ export const works: Work[] = [
     year: 2026,
     summary: 'モック用の概要文。実データ確定後にここを差し替える。',
     platform: ['iOS'],
+    status: 'released',
+    storeUrl: 'https://apps.apple.com/mock',
+    // P2（スクショ表示）の動作検証用の仮画像。実データ確定後に screenshots ごと差し替える。
+    screenshots: [{ src: '/shots/mock-app-1.png', alt: 'サンプルアプリのスクリーンショット（モック・要差し替え）' }],
+  },
+  {
+    id: 'mock-app-2',
+    medium: 'app',
+    title: 'サンプルアプリ2',
+    year: 2026,
+    summary: 'モック用の概要文。実データ確定後にここを差し替える。',
+    platform: ['Android'],
     status: 'building',
+    // status:'building' の既定挙動（ストアリンク非表示・「制作中」表示）の検証用
   },
   {
     id: 'mock-live-1',

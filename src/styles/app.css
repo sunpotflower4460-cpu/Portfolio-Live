@@ -210,3 +210,42 @@ main section p {
 .is-playing {
   color: var(--c-brass);
 }
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+
+.tag {
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--c-ground);
+  color: var(--c-haze);
+  font-size: var(--t-1);
+}
+
+.screenshot-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+}
+
+.screenshot-list img {
+  border-radius: var(--r-md);
+}
+
+.status-building {
+  color: var(--c-moss);
+}
+
+.store-link {
+  display: inline-block;
+  margin-top: var(--s-3);
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-sm);
+  background: var(--c-ground);
+  color: var(--c-paper);
+}
